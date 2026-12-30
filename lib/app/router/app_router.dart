@@ -2,11 +2,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/workouts/presentation/workouts_screen.dart';
-import '../../features/history/presentation/history_screen.dart';
-import '../../features/statistics/presentation/statistics_screen.dart';
-import '../../features/settings/presentation/settings_screen.dart';
-import 'app_shell.dart';
 import '../../features/exercises/presentation/exercises_screen.dart';
+import '../../features/statistics/presentation/statistics_screen.dart';
+import 'app_shell.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -45,24 +43,8 @@ final appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/history',
-              builder: (context, state) => const HistoryScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/statistics',
+              path: '/progress',
               builder: (context, state) => const StatisticsScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/settings',
-              builder: (context, state) => const SettingsScreen(),
             ),
           ],
         ),

@@ -12,7 +12,30 @@ class ExerciseRepository {
     return database.select(database.exercises).get();
   }
 
-  // Add a new exercise
+  // Get default exercises
+  Future<List<Exercise>> getDefaultExercises() {
+    return (database.select(database.exercises)
+      ..where((table) => table.isDefault.equals(true)))
+        .get();
+  }
+
+  // Get custom exercises
+  Future<List<Exercise>> getCustomExercises() {
+    return (database.select(database.exercises)
+      ..where((table) => table.isDefault.equals(false)))
+        .get();
+  }
+
+  // Filter exercises by muscle group
+  Future<List<Exercise>> getExercisesByMuscleGroup(
+      String muscleGroup,
+      ) {
+    return (database.select(database.exercises)
+      ..where((table) => table.muscleGroup.equals(muscleGroup)))
+        .get();
+  }
+
+  // Add a custom exercise
   Future<int> addExercise({
     required String name,
     required String muscleGroup,
@@ -25,17 +48,30 @@ class ExerciseRepository {
         muscleGroup: muscleGroup,
         equipment: Value(equipment),
         notes: Value(notes),
+        isDefault: const Value(false),
       ),
     );
   }
 
-  // Update an exercise
-  Future<bool> updateExercise(Exercise exercise) {
+  // Update a custom exercise
+  Future<bool> updateExercise(Exercise exercise) async {
+    if (exercise.isDefault) {
+      return false;
+    }
+
     return database.update(database.exercises).replace(exercise);
   }
 
-  // Delete an exercise
-  Future<int> deleteExercise(int id) {
+  // Delete a custom exercise
+  Future<int> deleteExercise(int id) async {
+    final exercise = await (database.select(database.exercises)
+      ..where((table) => table.id.equals(id)))
+        .getSingleOrNull();
+
+    if (exercise == null || exercise.isDefault) {
+      return 0;
+    }
+
     return (database.delete(database.exercises)
       ..where((table) => table.id.equals(id)))
         .go();

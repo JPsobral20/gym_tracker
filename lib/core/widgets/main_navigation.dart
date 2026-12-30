@@ -27,19 +27,9 @@ class MainNavigation extends StatelessWidget {
       label: 'Exercises',
     ),
     NavigationDestination(
-      icon: Icon(Icons.calendar_month_outlined),
-      selectedIcon: Icon(Icons.calendar_month),
-      label: 'History',
-    ),
-    NavigationDestination(
       icon: Icon(Icons.bar_chart_outlined),
       selectedIcon: Icon(Icons.bar_chart),
-      label: 'Statistics',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.settings_outlined),
-      selectedIcon: Icon(Icons.settings),
-      label: 'Settings',
+      label: 'Progress',
     ),
   ];
 
